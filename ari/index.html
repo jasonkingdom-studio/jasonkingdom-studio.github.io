@@ -1,1146 +1,191 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){location.replace('https://'+location.host+location.pathname+location.search+location.hash);}</script>
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>허아리 | 국제아로마테라피스트 · 아로마톡톡</title>
-
-<!-- Open Graph / KakaoTalk & Social Sharing -->
-<meta property="og:type" content="profile">
-<meta property="og:title" content="허아리 | 국제아로마테라피스트">
-<meta property="og:description" content="향기로 삶을 돌보는 아로마톡톡 · 기업·학교·기관 강연 · 클래스 · 맞춤 오일 문의">
-<meta property="og:image" content="https://jasonkingdom.com/ari/ari-og.png">
-<meta property="og:url" content="https://jasonkingdom.com/ari/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>허아리 · Aromatherapist</title>
 <meta name="description" content="ARC 국제아로마테라피스트 허아리 · 기업·학교·기관 아로마테라피 강연 · 아로마톡톡">
-
-<!-- Fonts & Icons -->
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://jasonkingdom.com/ari/">
+<meta property="og:title" content="허아리 | 국제아로마테라피스트">
+<meta property="og:description" content="향기로 삶을 돌보는 아로마톡톡 · 강연 · 클래스 · 맞춤 오일">
+<meta property="og:image" content="https://jasonkingdom.com/ari/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<!-- QRCode.js for instant dynamic QR code generation -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root {
-  --bg-deep: #070709;
-  --bg-card: #0e0e12;
-  --gold-light: #F7E7B4;
-  --gold-primary: #E5C158;
-  --gold-mid: #D4AF37;
-  --gold-dark: #9A7B1C;
-  --gold-glow: rgba(229, 193, 88, 0.25);
-  
-  --text-main: #FFFFFF;
-  --text-muted: #A3A3A8;
-  --text-dim: #6B6B73;
-  
-  --border-gold: rgba(212, 175, 55, 0.3);
-  --border-gold-hover: rgba(247, 231, 180, 0.8);
-  
-  --radius-card: 24px;
-  --radius-btn: 14px;
-}
+  :root{--bg:#F4EFE6;--paper:#FBF8F2;--ink:#2B2A26;--sub:#8B8376;--line:#E3DACB;--olive:#3E4A37;--gold:#A8865A}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg)}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:430px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;overflow:hidden}
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
+  /* 머리 */
+  .hero{position:relative;padding:56px 28px 34px;text-align:center}
+  .leaf{position:absolute;opacity:.55;pointer-events:none}
+  .leaf.l1{top:-6px;right:-26px;width:190px;transform:rotate(12deg)}
+  .leaf.l2{top:150px;left:-48px;width:150px;transform:rotate(-150deg);opacity:.35}
+  .mono{width:104px;height:104px;margin:0 auto;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;background:var(--paper)}
+  .mono::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid var(--line)}
+  .mono span{font-family:"Cormorant Garamond",serif;font-size:46px;color:var(--olive);font-style:italic;line-height:1}
+  .mono img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .en{margin-top:22px;font-family:"Cormorant Garamond",serif;letter-spacing:.42em;font-size:13px;color:var(--gold);text-transform:uppercase;padding-left:.42em}
+  h1{margin:8px 0 0;font-family:"Noto Serif KR",serif;font-weight:600;font-size:34px;letter-spacing:.18em;padding-left:.18em}
+  .title{margin-top:12px;font-size:14px;color:var(--olive);font-weight:600;letter-spacing:.02em}
+  .desc{margin-top:6px;font-size:13px;color:var(--sub);line-height:1.7}
+  .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:24px auto 0;color:var(--gold)}
+  .rule i{display:block;width:44px;height:1px;background:var(--gold);opacity:.6}
+  .rule b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:15px;letter-spacing:.04em}
 
-body {
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-deep);
-  background-image: 
-    radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.12), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(154, 123, 28, 0.08), transparent 40%);
-  color: var(--text-main);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px 40px;
-  overflow-x: hidden;
-}
+  /* 바로가기 */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);margin:0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 0 16px;text-decoration:none;color:var(--ink);font-size:12px;letter-spacing:.06em}
+  .quick a+a{border-left:1px solid var(--line)}
+  .quick svg{width:22px;height:22px;stroke:var(--olive);fill:none;stroke-width:1.4}
+  .quick a:active{background:#F1EBDF}
 
-/* Container */
-.card-wrapper {
-  width: 100%;
-  max-width: 440px;
-  perspective: 1200px;
-}
+  /* 목록 */
+  .sec{padding:34px 22px 0}
+  .sec h2{margin:0 0 6px;display:flex;align-items:baseline;gap:10px;font-weight:400}
+  .sec h2 em{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--olive);font-style:italic}
+  .sec h2 small{font-size:11px;color:var(--sub);letter-spacing:.2em}
+  .item{display:flex;align-items:center;gap:14px;padding:17px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .item:active{background:#F1EBDF}
+  .item .no{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:15px;width:20px}
+  .item .tx{flex:1}
+  .item .tx b{display:block;font-family:"Noto Serif KR",serif;font-weight:600;font-size:15.5px;letter-spacing:.01em}
+  .item .tx span{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+  .item svg{width:16px;height:16px;stroke:var(--sub);fill:none;stroke-width:1.4}
+  .feature{display:block;margin:16px 0 4px;padding:22px 20px;border-radius:2px;background:var(--olive);color:#F4EFE6;text-decoration:none;position:relative;overflow:hidden}
+  .feature small{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;font-size:11px;color:#D9C29C;text-transform:uppercase}
+  .feature b{display:block;font-family:"Noto Serif KR",serif;font-weight:600;font-size:19px;margin-top:6px}
+  .feature span{display:block;font-size:12.5px;color:#CFD4C6;margin-top:6px;line-height:1.6}
+  .feature .go{position:absolute;right:18px;bottom:18px;font-size:12px;letter-spacing:.15em;color:#D9C29C}
+  .feature svg.bg{position:absolute;right:-30px;top:-20px;width:150px;opacity:.16;stroke:#F4EFE6}
 
-/* 3D Physical Card Simulation */
-.business-card {
-  position: relative;
-  background: linear-gradient(145deg, #16161c 0%, #0c0c10 100%);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-card);
-  padding: 32px 28px;
-  box-shadow: 
-    0 20px 50px -10px rgba(0,0,0,0.8),
-    0 0 35px -5px var(--gold-glow),
-    inset 0 1px 1px rgba(255,255,255,0.1);
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
-  transform-style: preserve-3d;
-}
+  .sns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  .sns a{border:1px solid var(--line);padding:14px 6px;text-align:center;text-decoration:none;color:var(--ink);font-size:12.5px;background:#fff}
+  .sns a small{display:block;color:var(--sub);font-size:10.5px;margin-top:2px}
+  .sns a:active{background:#F1EBDF}
 
-/* Foil Shimmer Overlay */
-.business-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 50% 50%, rgba(247, 231, 180, 0.08) 0%, transparent 60%);
-  pointer-events: none;
-  transform: rotate(25deg);
-  opacity: 0.7;
-}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:34px 22px 0}
+  .act{border:1px solid var(--olive);background:transparent;color:var(--olive);padding:15px 0;font-size:13.5px;letter-spacing:.06em;font-family:inherit;cursor:pointer}
+  .act.fill{background:var(--olive);color:#F4EFE6}
+  .act.wide{grid-column:1/-1;border-color:var(--line);color:var(--sub)}
+  .qrbox{display:none;grid-column:1/-1;text-align:center;padding:20px;border:1px solid var(--line);background:#fff}
+  .qrbox img{width:180px;height:180px}
+  .qrbox p{margin:8px 0 0;font-size:12px;color:var(--sub)}
 
-/* Top Branding Header */
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 28px;
-}
-
-.studio-badge {
-  font-family: 'Fraunces', serif;
-  font-size: 13px;
-  letter-spacing: 0.15em;
-  color: var(--gold-primary);
-  text-transform: uppercase;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.studio-badge::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold-primary);
-  box-shadow: 0 0 8px var(--gold-primary);
-}
-
-/* Gold Crown Emblem */
-.logo-emblem {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.crown-icon {
-  font-size: 26px;
-  line-height: 1;
-  color: var(--gold-light);
-  filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.6));
-}
-
-.jk-monogram {
-  font-family: 'Fraunces', serif;
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
-  background: linear-gradient(135deg, #FFF1C5 0%, #D4AF37 50%, #9A7B1C 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.4));
-}
-
-/* Profile Block */
-.profile-block {
-  margin-bottom: 24px;
-}
-
-.rep-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gold-primary);
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
-}
-
-.rep-name {
-  font-size: 24px;
-  font-weight: 800;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.rep-name span {
-  font-size: 18px;
-  color: var(--gold-light);
-  font-weight: 600;
-}
-
-.rep-title {
-  font-size: 14px;
-  color: var(--gold-primary);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-top: 4px;
-}
-
-/* Contact Details Info List */
-.info-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding-top: 20px;
-}
-
-.info-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--text-muted);
-  font-size: 14px;
-  transition: all 0.2s ease;
-  padding: 6px 8px;
-  border-radius: 8px;
-}
-
-.info-item:hover {
-  background: rgba(212, 175, 55, 0.08);
-  color: var(--gold-light);
-  transform: translateX(3px);
-}
-
-.info-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(229, 193, 88, 0.1);
-  border: 1px solid rgba(229, 193, 88, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  color: var(--gold-light);
-  flex-shrink: 0;
-}
-
-.info-text {
-  flex: 1;
-  font-weight: 500;
-  word-break: break-all;
-}
-
-.info-text strong {
-  color: #FFF;
-}
-
-/* Action Buttons Grid */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.btn-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: var(--radius-btn);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary-vcf {
-  grid-column: span 2;
-  background: linear-gradient(135deg, #F7E7B4 0%, #D4AF37 50%, #B89222 100%);
-  color: #0c0c10;
-  box-shadow: 0 8px 24px -4px rgba(212, 175, 55, 0.4);
-}
-
-.btn-primary-vcf:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(212, 175, 55, 0.6);
-  filter: brightness(1.06);
-}
-
-.btn-secondary {
-  background: #181820;
-  color: var(--gold-light);
-  border: 1px solid var(--border-gold);
-}
-
-.btn-secondary:hover {
-  background: #22222c;
-  border-color: var(--gold-primary);
-  transform: translateY(-2px);
-}
-
-/* QR & Share Section */
-.footer-tools {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-}
-
-.tool-chip {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.12);
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 8px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-}
-
-.tool-chip:hover {
-  border-color: var(--gold-primary);
-  color: var(--gold-light);
-  background: rgba(229, 193, 88, 0.08);
-}
-
-/* Modal for QR Code */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 20px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.modal-overlay.active {
-  display: flex;
-  opacity: 1;
-}
-
-.modal-content {
-  background: #14141a;
-  border: 1px solid var(--gold-primary);
-  border-radius: 24px;
-  padding: 32px 24px;
-  text-align: center;
-  max-width: 340px;
-  width: 100%;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 30px var(--gold-glow);
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
-}
-
-.modal-overlay.active .modal-content {
-  transform: scale(1);
-}
-
-.qr-box {
-  background: #FFFFFF;
-  padding: 16px;
-  border-radius: 16px;
-  display: inline-block;
-  margin: 20px 0;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-}
-
-.btn-close-modal {
-  background: #252530;
-  color: #FFF;
-  border: none;
-  padding: 10px 24px;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 10px;
-  width: 100%;
-  transition: background 0.2s;
-}
-
-.btn-close-modal:hover {
-  background: #353545;
-}
-
-/* KakaoTalk In-App Top Banner */
-.kakao-top-banner {
-  background: linear-gradient(135deg, rgba(254, 229, 0, 0.15) 0%, rgba(212, 175, 55, 0.2) 100%);
-  border: 1px solid rgba(254, 229, 0, 0.4);
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-}
-
-.kakao-banner-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.kakao-banner-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #FEE500;
-}
-
-.kakao-banner-desc {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #EEE;
-}
-
-.kakao-banner-btn {
-  margin-top: 4px;
-  width: 100%;
-  background: #FEE500;
-  color: #191919;
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.kakao-banner-btn:active {
-  transform: scale(0.97);
-}
-
-/* Guide Modal & Trigger Styling */
-.btn-guide-trigger {
-  grid-column: span 2;
-  background: rgba(229, 193, 88, 0.08);
-  border: 1px dashed rgba(229, 193, 88, 0.45);
-  color: var(--gold-light);
-  padding: 10px 14px;
-  border-radius: var(--radius-btn);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  margin-top: -4px;
-  margin-bottom: 2px;
-}
-
-.btn-guide-trigger:hover {
-  background: rgba(229, 193, 88, 0.16);
-  border-color: var(--gold-primary);
-  transform: translateY(-1px);
-}
-
-.guide-tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 4px;
-  border-radius: 12px;
-}
-
-.guide-tab-btn {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.guide-tab-btn.active {
-  background: var(--gold-primary);
-  color: #0E0E12;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-
-.guide-panel {
-  display: none;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #EEE;
-  text-align: left;
-}
-
-.guide-panel.active {
-  display: block;
-  animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.guide-step {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
-  align-items: flex-start;
-}
-
-.guide-step:last-child {
-  margin-bottom: 0;
-}
-
-.step-num {
-  background: var(--gold-primary);
-  color: #0E0E12;
-  font-weight: 900;
-  font-size: 11px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* Toast Message */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: #1a1a24;
-  border: 1px solid var(--gold-primary);
-  color: var(--gold-light);
-  padding: 12px 24px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-  opacity: 0;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 200;
-  pointer-events: none;
-  white-space: normal;
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  text-align: center;
-  line-height: 1.45;
-}
-
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
-/* 개업 인사 · 전문분야 카드 */
-.info-card { margin-top: 16px; padding: 26px 24px; }
-.sec-title {
-  font-family: 'Fraunces', serif; font-size: 12px; letter-spacing: 0.18em; font-weight: 700;
-  color: var(--gold-primary); text-transform: uppercase; margin-bottom: 12px;
-  display: flex; align-items: center; gap: 6px;
-}
-.sec-title::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold-primary); box-shadow:0 0 8px var(--gold-primary); }
-.greet h3 { font-size: 19px; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; }
-.greet p { font-size: 14.5px; line-height: 1.75; color: #E6E6EA; margin-bottom: 10px; word-break: keep-all; }
-.greet .hl { color: var(--gold-light); font-weight: 700; }
-.greet .sign { text-align: right; color: var(--gold-primary); font-weight: 700; margin-top: 14px; margin-bottom: 0; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.chip-row span { font-size: 12.5px; padding: 6px 11px; border-radius: 20px; border: 1px solid var(--border-gold); color: var(--gold-light); background: rgba(229,193,88,0.06); }
-.career-list { list-style: none; margin-bottom: 18px; }
-.career-list li { position: relative; padding: 6px 0 6px 14px; font-size: 13.5px; color: #DADADF; line-height: 1.5; word-break: keep-all; }
-.career-list li::before { content:''; position:absolute; left:0; top:13px; width:5px; height:5px; border-radius:50%; background: var(--gold-mid); }
-.career-list small { color: var(--text-muted); }
-.acct-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px; }
-.acct-row .k { font-size: 11.5px; color: var(--text-muted); }
-.acct-row .tag { display: inline-block; font-size: 12px; font-weight: 800; color: var(--gold-light); margin-bottom: 3px; }
-.acct-row .v { font-size: 15px; font-weight: 700; color: #FFF; letter-spacing: 0.02em; }
-.acct-row button { flex-shrink: 0; background: #181820; color: var(--gold-light); border: 1px solid var(--border-gold); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-
-.link-list { display:flex; flex-direction:column; gap:4px; }
-.link-list .info-item { padding:9px 8px; }
-.link-list .info-text small { display:block; font-size:12px; color:var(--text-muted); font-weight:500; margin-top:1px; }
-.link-list .arr { color:var(--gold-dark); font-size:18px; }
-.chip-row.center { justify-content:flex-start; margin:0 0 22px; }
-.notice { font-size:11.5px; color:var(--text-dim); text-align:center; line-height:1.6; margin-top:16px; word-break:keep-all; }
-
-/* 좁은 화면(갤럭시 등)에서 버튼 글자 줄바꿈 방지 */
-.btn-action { white-space: nowrap; }
-@media (max-width: 380px) {
-  .business-card { padding: 26px 18px; }
-  .btn-action { padding: 13px 10px; font-size: 13px; gap: 6px; }
-}
-
-/* Copyright footer */
-.studio-footer {
-  margin-top: 24px;
-  font-size: 11px;
-  color: var(--text-dim);
-  text-align: center;
-  letter-spacing: 0.05em;
-}
+  footer{padding:40px 28px 44px;text-align:center}
+  footer .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--olive)}
+  footer p{font-size:10.5px;color:#ABA295;line-height:1.7;margin:10px 0 0}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--olive);color:#F4EFE6;padding:11px 20px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;letter-spacing:.04em}
+  .toast.on{opacity:1}
+  .fade{opacity:0;transform:translateY(8px);animation:in .8s ease forwards}
+  @keyframes in{to{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <!-- 나뭇잎 선화 -->
+  <svg class="leaf l1" viewBox="0 0 200 200" fill="none" stroke="#A8865A" stroke-width="1"><path d="M20 180 C60 140 100 100 180 20"/><path d="M60 140 C40 120 38 98 52 82 C66 100 70 122 60 140Z"/><path d="M60 140 C82 146 104 140 116 124 C96 114 74 120 60 140Z"/><path d="M100 100 C80 80 80 56 94 42 C108 60 110 82 100 100Z"/><path d="M100 100 C122 106 144 98 154 82 C134 74 112 82 100 100Z"/><path d="M140 60 C128 46 130 28 140 18 C150 32 150 48 140 60Z"/><path d="M140 60 C156 62 170 54 176 44 C162 40 148 46 140 60Z"/></svg>
+  <svg class="leaf l2" viewBox="0 0 200 200" fill="none" stroke="#3E4A37" stroke-width="1"><path d="M20 180 C60 140 100 100 180 20"/><path d="M60 140 C40 120 38 98 52 82 C66 100 70 122 60 140Z"/><path d="M100 100 C122 106 144 98 154 82 C134 74 112 82 100 100Z"/><path d="M140 60 C128 46 130 28 140 18 C150 32 150 48 140 60Z"/></svg>
 
-<div class="card-wrapper" id="cardWrapper">
-  <!-- KakaoTalk In-App Top Notification Banner -->
-  <div id="kakaoTopBanner" class="kakao-top-banner" style="display: none;">
-    <div class="kakao-banner-header">
-      <span style="font-size: 18px;">💬</span>
-      <span class="kakao-banner-title">카카오톡으로 열렸습니다</span>
-    </div>
-    <div class="kakao-banner-desc">
-      카카오톡에서는 보안상 연락처 저장이 차단됩니다. 아래 노란색 버튼을 누르시면 <strong>사파리(Safari)</strong>로 바로 전환되어 저장이 가능합니다.
-    </div>
-    <button type="button" class="kakao-banner-btn" onclick="openKakaoExternal()">
-      <span>🌐</span> Safari(정식 브라우저)로 열기 →
-    </button>
+  <section class="hero fade">
+    <div class="mono" id="photo"><span>A</span></div>
+    <div class="en">Ari Heo · Aromatherapist</div>
+    <h1>허아리</h1>
+    <div class="title">ARC 국제아로마테라피스트</div>
+    <div class="desc">IAA 국제아로마테라피스트 협회 수석강사<br>아로마톡톡 대표</div>
+    <div class="rule"><i></i><b>the gift of the earth</b><i></i></div>
+  </section>
+
+  <nav class="quick fade" style="animation-delay:.1s" id="quick"></nav>
+
+  <section class="sec fade" style="animation-delay:.2s">
+    <h2><em>Lecture</em><small>강연 · 수업</small></h2>
+    <a class="feature" id="bizLink" target="_blank" rel="noopener">
+      <svg class="bg" viewBox="0 0 200 200" fill="none" stroke-width="1.2"><path d="M20 180 C60 140 100 100 180 20"/><path d="M60 140 C40 120 38 98 52 82 C66 100 70 122 60 140Z"/><path d="M100 100 C122 106 144 98 154 82 C134 74 112 82 100 100Z"/><path d="M140 60 C128 46 130 28 140 18 C150 32 150 48 140 60Z"/></svg>
+      <small>For Organizations</small>
+      <b>기업 · 기관 강연 문의</b>
+      <span>임직원 웰니스 교육 · 학교 연수<br>템플스테이 감정 명상 프로그램</span>
+      <div class="go">VIEW →</div>
+    </a>
+    <div id="lecture"></div>
+  </section>
+
+  <section class="sec fade" style="animation-delay:.3s">
+    <h2><em>Shop</em><small>아로마톡톡</small></h2>
+    <div id="shop"></div>
+  </section>
+
+  <section class="sec fade" style="animation-delay:.4s">
+    <h2><em>Follow</em><small>SNS</small></h2>
+    <div class="sns" id="sns"></div>
+  </section>
+
+  <div class="actions fade" style="animation-delay:.5s">
+    <button class="act fill" id="save">연락처 저장</button>
+    <button class="act" id="share">명함 공유</button>
+    <button class="act wide" id="qrBtn">QR 코드 보기</button>
+    <div class="qrbox" id="qrbox"><img id="qr" alt="명함 QR 코드"><p>카메라로 비추면 이 명함이 열려요</p></div>
   </div>
 
-  <!-- Interactive Business Card Component -->
-  <div class="business-card" id="businessCard">
-    
-    <!-- Top Header & Logo -->
-    <div class="card-header">
-      <div class="studio-badge">Aroma TokTok</div>
-      <div class="logo-emblem">
-        <div class="crown-icon">🌿</div>
-        <div class="jk-monogram" style="font-family:serif;font-size:36px;letter-spacing:0">許</div>
-      </div>
-    </div>
-
-    <!-- Representative Info -->
-    <div class="profile-block">
-      <div class="rep-label">아로마톡톡 대표 · IAA 국제아로마테라피스트 협회 수석강사</div>
-      <div class="rep-name">허아리 <span>국제아로마테라피스트</span></div>
-      <div class="rep-title">향기로 삶을 돌보는 「아로마톡톡」</div>
-    </div>
-
-    <div class="chip-row center">
-      <span>8년차 강사</span><span>기업·학교·기관 강연</span><span>템플스테이 감정 명상</span><span>맞춤 오일 블렌딩</span>
-    </div>
-
-    <!-- Contact Details -->
-    <div class="info-list">
-      <a href="tel:01066341535" class="info-item">
-        <div class="info-icon">📱</div>
-        <div class="info-text"><span>휴대폰:</span> <strong>010-6634-1535</strong></div>
-      </a>
-      <!--email_off--><a href="mailto:aroma_toktok@naver.com" class="info-item">
-        <div class="info-icon">✉️</div>
-        <div class="info-text"><span>Email:</span> <strong>aroma_toktok@naver.com</strong></div>
-      </a><!--/email_off-->
-      <a href="https://qr.kakao.com/talk/dyHoW3T18NUFJsgLN7fi_GGfadY-" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">💬</div>
-        <div class="info-text"><span>카카오톡:</span> <strong>1:1 카톡 상담</strong></div>
-      </a>
-      <a href="https://www.aromatoktok.com/" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🌐</div>
-        <div class="info-text"><span>홈페이지:</span> <strong>aromatoktok.com</strong></div>
-      </a>
-    </div>
-
-    <!-- Action Buttons Grid -->
-    <div class="actions-grid">
-      <a href="https://jasonkingdom.com/ari/ari.vcf" class="btn-action btn-primary-vcf" id="btnSaveContact" onclick="handleSaveContact(event)">
-        <span>📲</span> 스마트폰 연락처에 바로 저장
-      </a>
-
-      <button type="button" class="btn-guide-trigger" onclick="openSaveGuideModal()">
-        <span>💡</span> 아이폰 & 갤럭시 연락처 저장 방법 안내
-      </button>
-
-      <a href="tel:01066341535" class="btn-action btn-secondary">
-        <span>📞</span> 전화 걸기
-      </a>
-
-      <button type="button" class="btn-action btn-secondary" onclick="copyPhone()">
-        <span>📋</span> 번호 복사
-      </button>
-
-      <a href="sms:01066341535" class="btn-action btn-secondary">
-        <span>💬</span> 문자 보내기
-      </a>
-
-      <a href="https://qr.kakao.com/talk/dyHoW3T18NUFJsgLN7fi_GGfadY-" target="_blank" class="btn-action btn-secondary" rel="noopener noreferrer">
-        <span>🟡</span> 카톡 상담
-      </a>
-    </div>
-
-  </div>
-
-  <!-- 강연 · 수업 -->
-  <div class="business-card info-card">
-    <div class="sec-title">Lecture &amp; Class</div>
-    <div class="link-list">
-      <a href="https://aromatoktok.com/board/view.php?bdId=arisam&sno=5" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🏢</div>
-        <div class="info-text"><strong>기업·기관 강연 문의</strong><small>임직원 교육 · 학교 연수 · 기관 프로그램</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://aromatoktok.com/board/view.php?bdId=arisam&sno=4" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🎓</div>
-        <div class="info-text"><strong>아로마 전문가 과정</strong><small>국제아로마테라피스트 자격 과정</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://aromatoktok.com/board/view.php?bdId=arisam&sno=3" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🧴</div>
-        <div class="info-text"><strong>나만의 맞춤 오일</strong><small>1:1 퍼스널 블렌딩</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://aromatoktok.com/board/view.php?bdId=arisam&sno=2" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🌿</div>
-        <div class="info-text"><strong>허아리 선생님 소개</strong></div>
-        <span class="arr">›</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- 아로마톡톡 -->
-  <div class="business-card info-card">
-    <div class="sec-title">Aroma TokTok</div>
-    <div class="link-list">
-      <a href="https://www.aromatoktok.com/" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">🛍️</div>
-        <div class="info-text"><strong>아로마톡톡 쇼핑몰</strong><small>도테라 에센셜 오일</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://www.aromatoktok.com/goods/goods_main.php?sno=2" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">⭐</div>
-        <div class="info-text"><strong>인기 상품 보기</strong></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://www.aromatoktok.com/board/list.php?bdId=goodsreview" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">💬</div>
-        <div class="info-text"><strong>고객 후기</strong></div>
-        <span class="arr">›</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- SNS -->
-  <div class="business-card info-card">
-    <div class="sec-title">SNS</div>
-    <div class="link-list">
-      <a href="https://www.instagram.com/aroma_ari78" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">📸</div>
-        <div class="info-text"><strong>인스타그램 (허아리)</strong><small>@aroma_ari78</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://instagram.com/aromatoktok/" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">📷</div>
-        <div class="info-text"><strong>인스타그램 (아로마톡톡)</strong><small>@aromatoktok</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://band.us/@aromatoktok" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">👥</div>
-        <div class="info-text"><strong>밴드</strong><small>아로마톡톡-도테라</small></div>
-        <span class="arr">›</span>
-      </a>
-      <a href="https://facebook.com/aromatoktok" target="_blank" class="info-item" rel="noopener noreferrer">
-        <div class="info-icon">📘</div>
-        <div class="info-text"><strong>페이스북</strong><small>aromatoktok</small></div>
-        <span class="arr">›</span>
-      </a>
-    </div>
-    <div class="notice">에센셜 오일은 의약품이 아니며 사용 느낌은 사람마다 다를 수 있어요.</div>
-  </div>
-
-  <!-- Bottom Utilities (QR & Share) -->
-  <div class="footer-tools">
-    <button class="tool-chip" onclick="openQrModal()">
-      <span>🔳</span> 명함 QR코드 열기
-    </button>
-    <button class="tool-chip" onclick="shareCard()">
-      <span>📤</span> 명함 카톡/링크 공유
-    </button>
-  </div>
-
-  <div class="studio-footer">
-    © 2026 아로마톡톡 · 허아리<br><a href="https://jasonkingdom.com" target="_blank" style="color:inherit" rel="noopener noreferrer">Made by JASON KINGDOM STUDIO</a>
-  </div>
+  <footer>
+    <div class="sig">aroma toktok</div>
+    <p>에센셜 오일은 의약품이 아니며, 사용 느낌은 사람마다 다를 수 있어요.</p>
+  </footer>
 </div>
-
-<!-- Interactive Tabbed Save Guide Modal (iPhone & Android) -->
-<div class="modal-overlay" id="saveGuideModal" onclick="closeSaveGuideModal(event)">
-  <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 390px; text-align: left;">
-    <div style="text-align: center; margin-bottom: 14px;">
-      <h3 style="font-size: 18px; color: var(--gold-light); margin-bottom: 4px; font-weight: 800;">스마트폰 연락처 저장 안내</h3>
-      <p style="font-size: 12px; color: var(--text-muted);">사용 중이신 스마트폰 기종을 선택하세요</p>
-    </div>
-
-    <!-- Device Tabs -->
-    <div class="guide-tabs">
-      <button type="button" class="guide-tab-btn active" id="tabIos" onclick="switchGuideTab('ios')">
-        <span>🍏</span> 아이폰 (iOS)
-      </button>
-      <button type="button" class="guide-tab-btn" id="tabAndroid" onclick="switchGuideTab('android')">
-        <span>🤖</span> 갤럭시 (삼성)
-      </button>
-    </div>
-
-    <!-- iPhone Guide Panel -->
-    <div class="guide-panel active" id="panelIos">
-      <div style="font-weight: 800; color: var(--gold-light); margin-bottom: 10px; font-size: 13px;">
-        🍏 아이폰 연락처 등록 3단계
-      </div>
-      
-      <div class="guide-step">
-        <div class="step-num">1</div>
-        <div>
-          <strong>카톡으로 보고 계신 경우:</strong><br>
-          화면 오른쪽 맨 아래 <strong>[ ··· ]</strong> (점 3개) 또는 <strong>[ ↑ ]</strong> 터치 → <strong>[Safari로 열기]</strong> 선택
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <div class="step-num">2</div>
-        <div>
-          사파리에서 <strong>[스마트폰 연락처에 바로 저장]</strong> 누른 후 <strong>[다운로드]</strong> 탭
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <div class="step-num">3</div>
-        <div>
-          주소창의 파란색 <strong>[ ↓ ]</strong> 아이콘 터치 → <strong>ari.vcf</strong>를 누르면 <strong>[새로운 연락처 등록]</strong> 창이 열리며 우측 상단 <strong>[저장]</strong> 클릭!
-        </div>
-      </div>
-    </div>
-
-    <!-- Android Guide Panel -->
-    <div class="guide-panel" id="panelAndroid">
-      <div style="font-weight: 800; color: var(--gold-light); margin-bottom: 10px; font-size: 13px;">
-        🤖 갤럭시(삼성 안드로이드) 연락처 등록
-      </div>
-      
-      <div class="guide-step">
-        <div class="step-num">1</div>
-        <div>
-          <strong>[스마트폰 연락처에 바로 저장]</strong> 황금색 버튼을 터치합니다.
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <div class="step-num">2</div>
-        <div>
-          스마트폰의 <strong>[삼성 연락처/주소록 앱]</strong>이 이름, 번호, 회사 정보가 자동 입력된 상태로 즉시 팝업됩니다.
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <div class="step-num">3</div>
-        <div>
-          화면의 <strong>[저장]</strong> 버튼을 누르면 1초 만에 등록 완료!
-        </div>
-      </div>
-
-      <div style="margin-top: 10px; font-size: 11px; color: #FEE500; background: rgba(254, 229, 0, 0.08); padding: 8px 10px; border-radius: 8px; line-height: 1.4;">
-        💡 카카오톡에서 안 열릴 땐: 카톡 우측 상단 [ ⋮ ] → [다른 브라우저로 열기]
-      </div>
-    </div>
-
-    <!-- Quick Action Buttons -->
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <a href="https://jasonkingdom.com/ari/ari.vcf" class="btn-action btn-primary-vcf" style="font-size: 13px; padding: 11px; text-decoration: none; text-align: center;">
-        <span>📥</span> 연락처 파일(.vcf) 바로 다운받기
-      </a>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button type="button" class="btn-action btn-secondary" onclick="copyPhone()" style="font-size: 12px; padding: 10px;">
-          <span>📋</span> 번호 1초 복사
-        </button>
-        <a href="tel:01066341535" class="btn-action btn-secondary" style="font-size: 12px; padding: 10px; text-decoration: none;">
-          <span>📞</span> 바로 전화
-        </a>
-      </div>
-      <a href="sms:01066341535" class="btn-action btn-secondary" style="font-size: 12px; padding: 10px; text-decoration: none; text-align: center;">
-        <span>💬</span> 문자 메시지 보내기
-      </a>
-    </div>
-
-    <button class="btn-close-modal" onclick="closeSaveGuideModal()" style="margin-top: 14px;">닫기</button>
-  </div>
-</div>
-
-<!-- QR Code Modal -->
-<div class="modal-overlay" id="qrModal" onclick="closeQrModal(event)">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <h3 style="font-size: 18px; color: var(--gold-light); margin-bottom: 6px;">스마트폰으로 스캔하세요</h3>
-    <p style="font-size: 12px; color: var(--text-muted);">상대방 카메라 앱으로 비추면 즉시 전자명함이 열립니다.</p>
-    
-    <div class="qr-box" id="qrcode"></div>
-    
-    <button class="btn-close-modal" onclick="closeQrModal()">닫기</button>
-  </div>
-</div>
-
-<!-- Toast Message -->
-<div class="toast" id="toast">링크가 복사되었습니다!</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// 1. Direct Smartphone Contacts App Launcher (Android Native Intent + iOS Direct Card)
-function initPlatform() {
-  const ua = navigator.userAgent || '';
-  const isKakao = /KAKAOTALK/i.test(ua);
-  const isAndroid = /Android/i.test(ua);
-  const isIOS = /iPhone|iPad|iPod/i.test(ua);
-  const banner = document.getElementById('kakaoTopBanner');
-  const btn = document.getElementById('btnSaveContact');
+/* ===== 여기만 고치면 됩니다. 주소가 ""이면 그 버튼은 숨겨져요 ===== */
+const INFO={name:"허아리",title:"ARC 국제아로마테라피스트",org:"아로마톡톡",phone:"010-6634-1535",email:"aroma_toktok@naver.com",photo:""};
+const LINKS={
+  call:"tel:01066341535", kakao:"https://qr.kakao.com/talk/dyHoW3T18NUFJsgLN7fi_GGfadY-", sms:"sms:01066341535", email:"mailto:aroma_toktok@naver.com",
+  biz:"https://aromatoktok.com/board/view.php?bdId=arisam&sno=5",
+  pro:"https://aromatoktok.com/board/view.php?bdId=arisam&sno=4",
+  blend:"https://aromatoktok.com/board/view.php?bdId=arisam&sno=3",
+  about:"https://aromatoktok.com/board/view.php?bdId=arisam&sno=2",
+  shop:"https://www.aromatoktok.com/", best:"https://www.aromatoktok.com/goods/goods_main.php?sno=2", review:"https://www.aromatoktok.com/board/list.php?bdId=goodsreview",
+  insta:"https://www.instagram.com/aroma_ari78", instaShop:"https://instagram.com/aromatoktok/", band:"https://band.us/@aromatoktok",
+  facebook:"https://facebook.com/aromatoktok", blog:"", youtube:""
+};
+/* ================================================================ */
+const $=id=>document.getElementById(id);
+const ICON={
+  call:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  kakao:'<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.3c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-6.9S17 4 12 4z"/></svg>',
+  sms:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg>',
+  email:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800);}
+const q=(u,k,l)=>u?`<a href="${u}" target="_blank" rel="noopener">${ICON[k]}${l}</a>`:"";
+let n=0;const item=(u,t,s)=>u?`<a class="item" href="${u}" target="_blank" rel="noopener"><span class="no">${String(++n).padStart(2,"0")}</span><span class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</span>${ICON.arrow}</a>`:"";
+const sn=(u,t,s)=>u?`<a href="${u}" target="_blank" rel="noopener">${t}${s?`<small>${s}</small>`:""}</a>`:"";
 
-  if (isKakao && banner) {
-    banner.style.display = 'flex';
-    // 갤럭시는 Safari가 아니라 Chrome으로 안내
-    if (isAndroid) {
-      const d = banner.querySelector('.kakao-banner-desc');
-      const b = banner.querySelector('.kakao-banner-btn');
-      if (d) d.innerHTML = '카카오톡에서는 보안상 연락처 저장이 차단됩니다. 아래 노란색 버튼을 누르시면 <strong>크롬(Chrome)</strong>으로 바로 전환되어 저장이 가능합니다.';
-      if (b) b.innerHTML = '<span>🌐</span> Chrome(정식 브라우저)으로 열기 →';
-    }
-  }
+if(INFO.photo)$("photo").innerHTML=`<img src="${INFO.photo}" alt="${INFO.name}">`;
+$("quick").innerHTML=q(LINKS.call,"call","전화")+q(LINKS.kakao,"kakao","카카오톡")+q(LINKS.sms,"sms","문자")+q(LINKS.email,"email","메일");
+$("bizLink").href=LINKS.biz;
+$("lecture").innerHTML=item(LINKS.pro,"아로마 전문가 과정","국제아로마테라피스트 자격 과정")+item(LINKS.blend,"나만의 맞춤 오일","1:1 퍼스널 블렌딩")+item(LINKS.about,"허아리 선생님 소개","8년의 강의와 현장 이야기");
+n=0;
+$("shop").innerHTML=item(LINKS.shop,"아로마톡톡 쇼핑몰","도테라 에센셜 오일")+item(LINKS.best,"인기 상품","")+item(LINKS.review,"고객 후기","");
+$("sns").innerHTML=sn(LINKS.blog,"Blog","네이버 블로그")+sn(LINKS.youtube,"YouTube","유튜브")+sn(LINKS.insta,"Instagram","@aroma_ari78")+sn(LINKS.instaShop,"Instagram","@aromatoktok")+sn(LINKS.band,"Band","아로마톡톡")+sn(LINKS.facebook,"Facebook","아로마톡톡");
 
-  // Pre-select appropriate tab
-  if (isAndroid) {
-    switchGuideTab('android');
-    if (btn) {
-      const name = encodeURIComponent("허아리");
-      const phone = "01066341535";
-      const email = encodeURIComponent("aroma_toktok@naver.com");
-      const company = encodeURIComponent("아로마톡톡");
-      const title = encodeURIComponent("ARC 국제아로마테라피스트");
-            const notes = encodeURIComponent("기업·학교·기관 아로마테라피 강연 · 맞춤 오일 블렌딩 · aromatoktok.com");
-
-      const intentUrl = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=${name};S.phone=${phone};S.email=${email};S.company=${company};S.job_title=${title};S.notes=${notes};S.browser_fallback_url=${encodeURIComponent('https://jasonkingdom.com/ari/ari.vcf')};end`;
-      btn.setAttribute('href', intentUrl);
-    }
-  } else {
-    switchGuideTab('ios');
-  }
-}
-
-function openKakaoExternal() {
-  const target = "https://jasonkingdom.com/ari/";
-  const ua = navigator.userAgent || '';
-  if (/Android/i.test(ua)) {
-    window.location.href = "intent://" + target.replace(/https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;end";
-  } else {
-    window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(target);
-  }
-}
-
-function switchGuideTab(tab) {
-  const tabIos = document.getElementById('tabIos');
-  const tabAndroid = document.getElementById('tabAndroid');
-  const panelIos = document.getElementById('panelIos');
-  const panelAndroid = document.getElementById('panelAndroid');
-
-  if (!tabIos || !tabAndroid || !panelIos || !panelAndroid) return;
-
-  if (tab === 'android') {
-    tabAndroid.classList.add('active');
-    tabIos.classList.remove('active');
-    panelAndroid.classList.add('active');
-    panelIos.classList.remove('active');
-  } else {
-    tabIos.classList.add('active');
-    tabAndroid.classList.remove('active');
-    panelIos.classList.add('active');
-    panelAndroid.classList.remove('active');
-  }
-}
-
-function openSaveGuideModal() {
-  const modal = document.getElementById('saveGuideModal');
-  if (modal) modal.classList.add('active');
-}
-
-function handleSaveContact(event) {
-  const ua = navigator.userAgent || '';
-  const isKakao = /KAKAOTALK/i.test(ua);
-  const isIOS = /iPhone|iPad|iPod/i.test(ua);
-  const modal = document.getElementById('saveGuideModal');
-
-  if (isKakao) {
-    if (modal) modal.classList.add('active');
-    showToast('📱 [Safari로 열기] 버튼을 누르시면 바로 저장됩니다');
-  } else if (isIOS) {
-    showToast('📱 [다운로드] 후 주소창의 [↓]를 눌러 등록하세요!');
-    setTimeout(() => {
-      if (modal) modal.classList.add('active');
-    }, 800);
-  } else {
-    showToast('📱 휴대폰 연락처 앱이 열립니다. [저장]을 눌러주세요!');
-  }
-}
-
-function closeSaveGuideModal(e) {
-  const modal = document.getElementById('saveGuideModal');
-  if (modal) modal.classList.remove('active');
-}
-
-function copyPhone() {
-  const phone = '010-6634-1535';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(phone)
-      .then(() => showToast('📋 전화번호(010-6634-1535)가 복사되었습니다!'))
-      .catch(() => {
-        fallbackCopyText(phone);
-        showToast('📋 전화번호: 010-6634-1535');
-      });
-  } else {
-    fallbackCopyText(phone);
-    showToast('📋 전화번호: 010-6634-1535');
-  }
-}
-
-function copyAny(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('📋 복사되었습니다: ' + text)).catch(() => { fallbackCopyText(text); showToast('📋 ' + text); });
-  } else { fallbackCopyText(text); showToast('📋 복사되었습니다: ' + text); }
-}
-
-function fallbackCopyText(text) {
-  const textArea = document.createElement("textarea");
-  textArea.value = text;
-  textArea.style.position = "fixed";
-  textArea.style.left = "-999999px";
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
-  try {
-    document.execCommand('copy');
-  } catch (err) {}
-  document.body.removeChild(textArea);
-}
-
-// 2. Dynamic QR Code Generator
-let qrGenerated = false;
-function openQrModal() {
-  const modal = document.getElementById('qrModal');
-  modal.classList.add('active');
-  if (!qrGenerated && typeof QRCode === 'undefined') {
-    document.getElementById("qrcode").innerHTML = '<img alt="명함 QR코드" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=' + encodeURIComponent('https://jasonkingdom.com/ari/') + '">';
-    qrGenerated = true;
-  }
-  if (!qrGenerated) {
-    new QRCode(document.getElementById("qrcode"), {
-      text: "https://jasonkingdom.com/ari/",
-      width: 180,
-      height: 180,
-      colorDark : "#000000",
-      colorLight : "#ffffff",
-      correctLevel : QRCode.CorrectLevel.H
-    });
-    qrGenerated = true;
-  }
-}
-
-function closeQrModal(e) {
-  document.getElementById('qrModal').classList.remove('active');
-}
-
-// 3. Native Share API & Clipboard Fallback
-function shareCard() {
-  const shareData = {
-    title: '허아리 | 국제아로마테라피스트',
-    text: '향기로 삶을 돌보는 아로마톡톡 · 허아리 선생님 명함이에요 🌿',
-    url: 'https://jasonkingdom.com/ari/'
-  };
-
-  if (navigator.share) {
-    navigator.share(shareData).catch((err) => console.log('Share error:', err));
-  } else {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText('https://jasonkingdom.com/ari/')
-        .then(() => showToast('📋 전자명함 링크가 복사되었습니다!'))
-        .catch(() => showToast('링크: https://jasonkingdom.com/ari/'));
-    } else {
-      fallbackCopyText('https://jasonkingdom.com/ari/');
-      showToast('📋 전자명함 링크가 복사되었습니다!');
-    }
-  }
-}
-
-// 4. Toast Notification
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
-}
-
-// 5. 3D Tilt Effect on Desktop
-const card = document.getElementById('businessCard');
-const wrapper = document.getElementById('cardWrapper');
-
-if (card && wrapper) {
-  wrapper.addEventListener('mousemove', (e) => {
-    const rect = wrapper.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const rotateX = -(y / rect.height) * 14;
-    const rotateY = (x / rect.width) * 14;
-    
-    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  });
-
-  wrapper.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-  });
-}
-
-// Run init
-initPlatform();
+$("save").onclick=()=>{
+  const v=["BEGIN:VCARD","VERSION:3.0",`N:${INFO.name.slice(0,1)};${INFO.name.slice(1)};;;`,`FN:${INFO.name}`,`ORG:${INFO.org}`,`TITLE:${INFO.title}`,`TEL;TYPE=CELL:${INFO.phone}`,`EMAIL:${INFO.email}`,`URL:${LINKS.shop}`,"NOTE:기업·학교·기관 아로마테라피 강연 / 맞춤 오일 블렌딩","END:VCARD"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard;charset=utf-8"}));a.download=`${INFO.name}.vcf`;document.body.appendChild(a);a.click();a.remove();toast("연락처 파일을 열면 저장돼요");
+};
+$("share").onclick=async()=>{const d={title:`${INFO.name} | ${INFO.title}`,text:`${INFO.name} 선생님 명함이에요`,url:location.href.split("?")[0]};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(d.url);toast("명함 주소를 복사했어요")}catch(e){toast(d.url)}}};
+$("qrBtn").onclick=()=>{const b=$("qrbox"),o=b.style.display!=="block";b.style.display=o?"block":"none";
+  if(o&&!$("qr").src){$("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&color=3E4A37&bgcolor=FFFFFF&data="+encodeURIComponent(location.href.split("?")[0]);}};
 </script>
-
 </body>
 </html>
