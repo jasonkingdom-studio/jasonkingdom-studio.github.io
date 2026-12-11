@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>허아리 | 국제아로마테라피스트 · 아로마톡톡</title>
+<meta name="description" content="ARC 국제아로마테라피스트 허아리 · 기업·학교·기관 아로마테라피 강연 · 아로마톡톡">
+<meta property="og:url" content="https://jasonkingdom.com/ari/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="허아리 | 국제아로마테라피스트">
+<meta property="og:description" content="향기로 삶을 돌보는 아로마톡톡 · 강연·클래스·맞춤 오일 문의">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:linear-gradient(170deg,#eef3e6 0%,#f7f1e8 55%,#f3e7e1 100%);min-height:100vh;color:#2f2b26}
+  .card{max-width:440px;margin:0 auto;padding:28px 18px 40px}
+  .top{text-align:center}
+  .photo{width:116px;height:116px;border-radius:50%;margin:0 auto;background:#fff;border:4px solid #fff;box-shadow:0 6px 20px rgba(74,107,58,.25);display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  h1{margin:14px 0 2px;font-size:28px;letter-spacing:2px}
+  .role{color:#4a6b3a;font-weight:800;font-size:16px}
+  .sub{color:#7b7268;font-size:14px;margin-top:6px;line-height:1.55}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 4px}
+  .tag{background:#fff;border:1px solid #dfe8d6;color:#4a6b3a;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 8px}
+  .q{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#3d3832;font-size:13px;font-weight:700;background:none;border:none;cursor:pointer;font-family:inherit}
+  .q span{width:56px;height:56px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+  .sec{margin-top:22px}
+  .sec h2{font-size:14px;color:#8a8076;margin:0 0 8px 4px;font-weight:800;letter-spacing:1px}
+  a.btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2f2b26;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);font-weight:700;font-size:16px;transition:transform .1s}
+  a.btn:active{transform:scale(.98)}
+  a.btn .ic{font-size:24px;width:34px;text-align:center}
+  a.btn small{display:block;color:#8a8076;font-weight:500;font-size:13px;margin-top:1px}
+  a.btn .ar{margin-left:auto;color:#b9b0a4;font-size:20px}
+  a.btn.main{background:#4a6b3a;color:#fff}
+  a.btn.main small{color:#dce8d2}
+  a.btn.main .ar{color:#cfe0c3}
+  .bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .bb{border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+  .bb.save{background:#2f2b26;color:#fff}
+  .bb.share{background:#fff;color:#2f2b26;border:1.5px solid #d9d1c4}
+  .qrbox{display:none;text-align:center;background:#fff;border-radius:16px;padding:16px;margin-top:12px}
+  .qrbox img{width:200px;height:200px}
+  .foot{text-align:center;color:#a39a8f;font-size:12px;margin-top:26px;line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f2b26;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="photo" id="photo">🌿</div>
+    <h1>허아리</h1>
+    <div class="role">ARC 국제아로마테라피스트</div>
+    <div class="sub">IAA 국제아로마테라피스트 협회 수석강사<br>향기로 삶을 돌보는 「아로마톡톡」 대표</div>
+    <div class="tags">
+      <span class="tag">8년차 강사</span><span class="tag">기업·학교·기관 강연</span><span class="tag">템플스테이 감정 명상</span><span class="tag">맞춤 오일 블렌딩</span>
+    </div>
+  </div>
+
+  <div class="quick" id="quick"></div>
+
+  <div class="sec">
+    <h2>강연 · 수업</h2>
+    <div id="lecture"></div>
+  </div>
+  <div class="sec">
+    <h2>아로마톡톡</h2>
+    <div id="shop"></div>
+  </div>
+  <div class="sec">
+    <h2>SNS</h2>
+    <div id="sns"></div>
+  </div>
+
+  <div class="bottom">
+    <button class="bb save" id="save">📇 연락처 저장</button>
+    <button class="bb share" id="share">🔗 명함 공유</button>
+  </div>
+  <button class="bb share" id="qrBtn" style="width:100%;margin-top:10px">▦ QR코드 보여주기</button>
+  <div class="qrbox" id="qrbox"><img id="qr" alt="명함 QR코드"><div style="font-size:13px;color:#8a8076;margin-top:6px">휴대폰 카메라로 찍으면 이 명함이 열려요</div></div>
+
+  <div class="foot">에센셜 오일은 의약품이 아니며 사용 느낌은 사람마다 다를 수 있어요.<br>© 아로마톡톡</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ✏️ 여기만 고치면 됩니다. 주소가 비어 있("")으면 그 버튼은 안 보여요.
+   ============================================================ */
+const INFO = {
+  name: "허아리",
+  title: "ARC 국제아로마테라피스트",
+  org: "아로마톡톡",
+  phone: "010-6634-1535",
+  email: "aroma_toktok@naver.com",
+  photo: "",   // 프로필 사진 주소(없으면 🌿 표시)
+};
+const LINKS = {
+  // 바로가기 4개
+  call:   "tel:01066341535",
+  kakao:  "https://qr.kakao.com/talk/dyHoW3T18NUFJsgLN7fi_GGfadY-",
+  sms:    "sms:01066341535",
+  email:  "mailto:aroma_toktok@naver.com",
+  // 강연·수업
+  about:  "https://aromatoktok.com/board/view.php?bdId=arisam&sno=2",
+  pro:    "https://aromatoktok.com/board/view.php?bdId=arisam&sno=4",
+  biz:    "https://aromatoktok.com/board/view.php?bdId=arisam&sno=5",
+  blend:  "https://aromatoktok.com/board/view.php?bdId=arisam&sno=3",
+  // 쇼핑몰
+  shop:   "https://www.aromatoktok.com/",
+  best:   "https://www.aromatoktok.com/goods/goods_main.php?sno=2",
+  review: "https://www.aromatoktok.com/board/list.php?bdId=goodsreview",
+  // SNS (블로그·유튜브는 만들면 주소만 넣으세요)
+  blog:   "",
+  youtube:"",
+  insta:  "https://www.instagram.com/aroma_ari78",
+  instaShop:"https://instagram.com/aromatoktok/",
+  band:   "https://band.us/@aromatoktok",
+  facebook:"https://facebook.com/aromatoktok",
+};
+/* ============================================================ */
+
+const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800);}
+function btn(url,icon,title,small,main){if(!url)return"";return `<a class="btn${main?" main":""}" href="${url}" target="_blank" rel="noopener"><span class="ic">${icon}</span><span>${title}${small?`<small>${small}</small>`:""}</span><span class="ar">›</span></a>`;}
+function q(url,icon,label){if(!url)return"";return `<a class="q" href="${url}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`;}
+
+if(INFO.photo) $("photo").innerHTML=`<img src="${INFO.photo}" alt="${INFO.name}">`;
+$("quick").innerHTML=q(LINKS.call,"📞","전화")+q(LINKS.kakao,"💬","카톡")+q(LINKS.sms,"✉️","문자")+q(LINKS.email,"📧","메일");
+$("lecture").innerHTML=
+  btn(LINKS.biz,"🏢","기업·기관 강연 문의","임직원 교육 · 학교 연수 · 기관 프로그램",true)+
+  btn(LINKS.pro,"🎓","아로마 전문가 과정","국제아로마테라피스트 자격 과정")+
+  btn(LINKS.blend,"🧴","나만의 맞춤 오일","1:1 퍼스널 블렌딩")+
+  btn(LINKS.about,"🌿","허아리 선생님 소개","");
+$("shop").innerHTML=
+  btn(LINKS.shop,"🛍️","아로마톡톡 쇼핑몰","도테라 에센셜 오일")+
+  btn(LINKS.best,"⭐","인기 상품 보기","")+
+  btn(LINKS.review,"💬","고객 후기","");
+$("sns").innerHTML=
+  btn(LINKS.blog,"📝","네이버 블로그","오일 사용법 · 강의 이야기")+
+  btn(LINKS.youtube,"▶️","유튜브","")+
+  btn(LINKS.insta,"📸","인스타그램 (허아리)","@aroma_ari78")+
+  btn(LINKS.instaShop,"📷","인스타그램 (아로마톡톡)","@aromatoktok")+
+  btn(LINKS.band,"👥","밴드","아로마톡톡-도테라")+
+  btn(LINKS.facebook,"📘","페이스북","");
+
+$("save").onclick=()=>{
+  const v=["BEGIN:VCARD","VERSION:3.0",`N:${INFO.name.slice(0,1)};${INFO.name.slice(1)};;;`,`FN:${INFO.name}`,`ORG:${INFO.org}`,`TITLE:${INFO.title}`,`TEL;TYPE=CELL:${INFO.phone}`,`EMAIL:${INFO.email}`,`URL:${LINKS.shop}`,`NOTE:기업·학교·기관 아로마테라피 강연 / 맞춤 오일 블렌딩`,"END:VCARD"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard;charset=utf-8"}));a.download=`${INFO.name}.vcf`;document.body.appendChild(a);a.click();a.remove();
+  toast("연락처 파일을 열면 저장돼요");
+};
+$("share").onclick=async()=>{
+  const data={title:`${INFO.name} | ${INFO.title}`,text:`${INFO.name} 선생님 명함이에요 🌿`,url:location.href};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast("명함 주소를 복사했어요");}catch(e){toast(location.href);}}
+};
+$("qrBtn").onclick=()=>{
+  const b=$("qrbox");const open=b.style.display!=="block";b.style.display=open?"block":"none";
+  if(open&&!$("qr").src){$("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data="+encodeURIComponent(location.href);
+    $("qr").onerror=()=>{b.innerHTML='<div style="font-size:14px;color:#8a8076">여기서는 QR을 만들 수 없어요. 명함 주소를 공유해 주세요.</div>';};}
+};
+</script>
+</body>
+</html>
