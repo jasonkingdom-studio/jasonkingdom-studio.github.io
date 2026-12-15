@@ -2184,6 +2184,51 @@ footer {
 .chat-drawer.open {
   opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
 }
+@media (max-width: 768px) {
+  .chat-launcher {
+    width: 40px;
+    height: 40px;
+    right: 6px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    border-width: 1.5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 14px rgba(212,175,55,0.3);
+  }
+  .chat-launcher-pulse,
+  .chat-launcher-tooltip {
+    display: none;
+  }
+  .chat-icon-svg {
+    width: 18px;
+    height: 18px;
+  }
+  .chat-launcher-badge {
+    width: 16px;
+    height: 16px;
+    font-size: 9.5px;
+    top: -3px;
+    right: -2px;
+    border-width: 1.5px;
+  }
+  .chat-drawer {
+    right: 10px;
+    left: 10px;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    height: min(500px, calc(100vh - 86px));
+    max-height: calc(100vh - 86px);
+  }
+  footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 600px) {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    padding: 13px 22px;
+    font-size: 14px;
+  }
+}
 
 .chat-box-header {
   padding: 16px 20px; background: var(--bg-3);
@@ -2295,7 +2340,7 @@ footer {
 .price-val em{display:block;font-style:normal;font-size:11px;color:var(--text-dim)}
 .price-note{margin-top:10px;font-size:12.5px;color:var(--secondary)}
 .price-foot{margin-top:22px;font-size:12.5px;color:var(--text-dim);text-align:center;line-height:1.8}
-@media (max-width:600px){.price-row{flex-direction:column;gap:4px}.price-val{text-align:left}.price-box{padding:18px}}
+@media (max-width:600px){.price-row{flex-direction:column;gap:4px}.price-val{text-align:left}.price-box{padding:18px}.jk-music-studio-card{padding:22px 16px !important}.jk-audio-showcase-card{padding:16px 14px !important}}
 </style>
 </head>
 <body class="cursor-hover-active">
@@ -2844,7 +2889,7 @@ footer {
     <div class="reveal" style="margin-top: 60px;">
 
       <!-- 🎵 [신규] JK MUSIC Studio PRO — 48kHz AI 음악 생성 & DAW 솔루션 플래그십 쇼케이스 -->
-      <div style="background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.12)); border: 2px solid #818cf8; border-radius: 24px; padding: 36px 40px; margin-bottom: 36px; box-shadow: 0 10px 40px rgba(99,102,241,0.25);">
+      <div class="jk-music-studio-card" style="background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.12)); border: 2px solid #818cf8; border-radius: 24px; padding: 36px 40px; margin-bottom: 36px; box-shadow: 0 10px 40px rgba(99,102,241,0.25);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
           <div style="display: flex; align-items: center; gap: 16px;">
             <img src="jk_music_logo.jpg" alt="JK MUSIC Studio PRO Logo" style="width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 2px solid #D4AF37; box-shadow: 0 0 20px rgba(212,175,55,0.4);">
@@ -2893,19 +2938,25 @@ footer {
           </div>
           <strong style="color: #fff; font-size: 17px; display: block; margin-bottom: 4px;">같은 곡, 세 개의 AI 엔진 — 「고향의 부모님 생각」 블라인드 비교</strong>
           <span style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 14px;">같은 제목 · 같은 가사 · 같은 시드로 세 엔진이 만든 곡을 이어서 들어보세요. 어떤 곡이 가장 좋으셨나요?</span>
-          <video controls preload="metadata" playsinline poster="clips/jk-engine-compare-poster.jpg" style="width: 100%; border-radius: 12px; display: block; background: url('clips/jk-engine-compare-poster.jpg') center/cover no-repeat;">
-            <source src="https://media.jasonkingdom.com/jk-engine-compare.mp4#t=0.001" type="video/mp4">
-          </video>
+          <div id="jkEngineCompareWrap" style="position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000;">
+            <video id="jkEngineCompareVideo" controls preload="metadata" playsinline poster="clips/jk-engine-compare-poster.jpg" style="width: 100%; aspect-ratio: 16/9; border-radius: 12px; display: block; background: url('clips/jk-engine-compare-poster.jpg') center/cover no-repeat;">
+              <source src="clips/jk-engine-compare.mp4" type="video/mp4">
+              <source src="https://media.jasonkingdom.com/jk-engine-compare.mp4" type="video/mp4">
+            </video>
+            <button type="button" id="jkEnginePlayBtn" aria-label="엔진 비교 영상 재생" onclick="playJkEngineCompare()" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(10,11,14,0.85); border: 1.5px solid var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; box-shadow: 0 4px 20px rgba(0,0,0,0.6);">
+              <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: var(--primary-light); margin-left: 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+          </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px;">
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px;">
+            <div onclick="playJkEngineCompare(0)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; cursor: pointer;">
               <strong style="font-size: 14px; color: #fff; display: block;">① YuE2-3B</strong>
               <span style="font-size: 12px; color: var(--text-dim); line-height: 1.6; display: block;">3분 21초 곡 · 생성 약 10분 30초<br>풍부한 보컬 표현의 기본 엔진</span>
             </div>
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px;">
+            <div onclick="playJkEngineCompare(203)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; cursor: pointer;">
               <strong style="font-size: 14px; color: #fff; display: block;">② MiniMax-Music3</strong>
               <span style="font-size: 12px; color: var(--text-dim); line-height: 1.6; display: block;">2분 34초 곡 · 생성 약 4분<br>가사가 끝나면 자연스럽게 마무리</span>
             </div>
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px;">
+            <div onclick="playJkEngineCompare(358)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; cursor: pointer;">
               <strong style="font-size: 14px; color: #fff; display: block;">③ ACE-Step 1.5</strong>
               <span style="font-size: 12px; color: var(--text-dim); line-height: 1.6; display: block;">3분 17초 곡 · 생성 약 1분 20초<br>템포·조성·길이를 AI가 스스로 설계</span>
             </div>
@@ -2918,7 +2969,7 @@ footer {
         </div>
 
         <!-- 🎧 신규 쇼케이스 #1: 제이슨 리추얼 마스터 완곡 (4분 18초 풀 트랙) -->
-        <div style="background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(99,102,241,0.15)); border: 1.5px solid #a855f7; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; box-shadow: 0 0 25px rgba(168,85,247,0.25);">
+        <div class="jk-audio-showcase-card" style="background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(99,102,241,0.15)); border: 1.5px solid #a855f7; border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; box-shadow: 0 0 25px rgba(168,85,247,0.25);">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
             <div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -2936,14 +2987,15 @@ footer {
               <span style="background: rgba(168,85,247,0.15); border: 1px solid rgba(192,132,252,0.4); color: #f3e8ff; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;">🎧 공식 쇼케이스 트랙</span>
             </div>
           </div>
-          <audio controls controlsList="nodownload" preload="metadata" style="width: 100%; height: 46px; border-radius: 10px; margin-top: 6px; accent-color: #a855f7;">
-            <source src="jason_ritual_song.mp3" type="audio/mpeg">
+          <audio controls controlsList="nodownload" preload="metadata" data-fallback-ogg="jason_ritual_song.ogg?v=2" style="width: 100%; height: 54px; display: block; border-radius: 10px; margin-top: 6px; accent-color: #a855f7;">
+            <source src="jason_ritual_song.mp3?v=2" type="audio/mpeg">
+            <source src="jason_ritual_song.ogg?v=2" type="audio/ogg">
             브라우저가 오디오 재생을 지원하지 않습니다.
           </audio>
         </div>
 
         <!-- 🎧 쇼케이스 #2: 비 내린 거리 위에 (감성 피아노 팝 발라드) -->
-        <div style="background: rgba(10,11,14,0.7); border: 1.5px solid rgba(212,175,55,0.3); border-radius: 16px; padding: 18px 24px; margin-bottom: 24px;">
+        <div class="jk-audio-showcase-card" style="background: rgba(10,11,14,0.7); border: 1.5px solid rgba(212,175,55,0.3); border-radius: 16px; padding: 18px 24px; margin-bottom: 24px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
             <div>
               <strong style="color: #fff; font-size: 15.5px; display: flex; align-items: center; gap: 8px;">
@@ -2955,8 +3007,9 @@ footer {
               <span style="background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); color: var(--primary-light); padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 700;">🎧 데모 청취</span>
             </div>
           </div>
-          <audio controls controlsList="nodownload" preload="metadata" style="width: 100%; height: 42px; border-radius: 10px; margin-top: 4px; accent-color: var(--primary);">
-            <source src="jk_song.mp3" type="audio/mpeg">
+          <audio controls controlsList="nodownload" preload="metadata" data-fallback-ogg="jk_song.ogg?v=2" style="width: 100%; height: 54px; display: block; border-radius: 10px; margin-top: 4px; accent-color: var(--primary);">
+            <source src="jk_song.mp3?v=2" type="audio/mpeg">
+            <source src="jk_song.ogg?v=2" type="audio/ogg">
             브라우저가 오디오 재생을 지원하지 않습니다.
           </audio>
         </div>
@@ -3738,9 +3791,9 @@ footer {
             <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; background:rgba(255,255,255,0.05); border:1px solid var(--glass-border); color:var(--text-muted);">✓ 대형서점 정식 유통</span>
           </div>
           <div style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap;">
-            <a href="https://search.kyobobook.co.kr/search?keyword=좌충우돌%20할배의%20AI%20생존기" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">교보문고 바로가기 →</a>
-            <a href="https://www.yes24.com/Product/Search?domain=ALL&query=좌충우돌%20할배의%20AI%20생존기" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">예스24 바로가기 →</a>
-            <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord=좌충우돌+할배의+AI+생존기" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">알라딘 바로가기 →</a>
+            <a href="https://product.kyobobook.co.kr/detail/S000221177867" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">교보문고 바로가기 →</a>
+            <a href="https://www.yes24.com/product/goods/195412716" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">예스24 바로가기 →</a>
+            <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=401049708" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">알라딘 바로가기 →</a>
           </div>
         </div>
       </div>
@@ -3766,9 +3819,9 @@ footer {
             <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; background:rgba(255,255,255,0.05); border:1px solid var(--glass-border); color:var(--text-muted);">✓ 교보·예스24·알라딘 정식 입점</span>
           </div>
           <div style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap;">
-            <a href="https://search.kyobobook.co.kr/search?keyword=프롬프트%20마스터%20김재성" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">교보문고 바로가기 →</a>
-            <a href="https://www.yes24.com/Product/Search?domain=ALL&query=프롬프트%20마스터%20김재성" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">예스24 바로가기 →</a>
-            <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchWord=프롬프트+마스터+김재성" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">알라딘 바로가기 →</a>
+            <a href="https://product.kyobobook.co.kr/detail/S000221571951" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">교보문고 바로가기 →</a>
+            <a href="https://www.yes24.com/product/goods/196189856" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">예스24 바로가기 →</a>
+            <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=401914512" target="_blank" rel="noopener noreferrer" style="font-size:13px; font-weight:700; color:var(--primary-light); text-decoration:underline;">알라딘 바로가기 →</a>
           </div>
         </div>
       </div>
@@ -4693,7 +4746,7 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.classList.add('visible');
     }
   });
-}, { threshold: 0.08 });
+}, { threshold: 0.02 });
 revealElems.forEach(el => observer.observe(el));
 
 // 6. Hamburger Menu Logic
@@ -4868,6 +4921,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     v.setAttribute('playsinline', '');
   });
+
+  // 쇼케이스 오디오 코덱/디코딩 폴백 안전장치 (MP3 디코딩 실패 시 Ogg Vorbis로 자동 전환)
+  document.querySelectorAll('audio[data-fallback-ogg]').forEach(a => {
+    const switchToOgg = () => {
+      if (a.dataset.switchedOgg) return;
+      a.dataset.switchedOgg = '1';
+      const wasPlaying = !a.paused;
+      a.src = a.dataset.fallbackOgg;
+      a.load();
+      if (wasPlaying) a.play().catch(() => {});
+    };
+    a.addEventListener('error', switchToOgg);
+    const firstSource = a.querySelector('source[type="audio/mpeg"]');
+    if (firstSource) firstSource.addEventListener('error', switchToOgg);
+  });
+
+  // 엔진 비교 영상 원클릭/터치 재생 제어
+  const ecVideo = document.getElementById('jkEngineCompareVideo');
+  const ecBtn = document.getElementById('jkEnginePlayBtn');
+  window.playJkEngineCompare = function(seekSec) {
+    if (!ecVideo) return;
+    if (typeof seekSec === 'number') {
+      try { ecVideo.currentTime = seekSec; } catch (e) {
+        ecVideo.addEventListener('loadedmetadata', () => { ecVideo.currentTime = seekSec; }, { once: true });
+      }
+    }
+    ecVideo.play().catch(() => {});
+  };
+  if (ecVideo && ecBtn) {
+    ecVideo.addEventListener('play', () => { ecBtn.style.display = 'none'; });
+    ecVideo.addEventListener('playing', () => { ecBtn.style.display = 'none'; });
+    ecVideo.addEventListener('pause', () => { if (!ecVideo.seeking) ecBtn.style.display = 'flex'; });
+    ecVideo.addEventListener('ended', () => { ecBtn.style.display = 'flex'; });
+  }
 });
 
 // 10. 상담 문의 전송 (보안 수정 2026-10)
