@@ -5,17 +5,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>허아리 | 국제아로마테라피스트 · 아로마톡톡</title>
+<title>허아리 | 국제아로마테라피스트 수석강사 · 아로마톡톡</title>
 
 <!-- Open Graph / KakaoTalk & Social Sharing -->
 <meta property="og:type" content="profile">
-<meta property="og:title" content="허아리 | 국제아로마테라피스트">
+<meta property="og:title" content="허아리 | 국제아로마테라피스트 수석강사">
 <meta property="og:description" content="향기로 삶을 돌보는 아로마톡톡 · 기업·학교·기관 강연 · 클래스 · 맞춤 오일 문의">
 <meta property="og:image" content="https://jasonkingdom.com/ari/ari-photo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="ARC 국제아로마테라피스트 허아리 · 기업·학교·기관 아로마테라피 강연 · 아로마톡톡">
+<meta name="description" content="국제아로마테라피스트 수석강사 허아리 · 기업·학교·기관 아로마테라피 강연 · 아로마톡톡">
 
 <!-- Fonts & Icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,18 @@ body {
   letter-spacing: 0.02em;
   margin-top: 4px;
 }
+
+/* Profile photo */
+.profile-row { display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+.profile-row .profile-block { margin-bottom:0; min-width:0; }
+.avatar-ring { flex-shrink:0; width:112px; height:112px; border-radius:50%; padding:3px;
+  background: linear-gradient(135deg, #FFF1C5 0%, #D4AF37 50%, #9A7B1C 100%);
+  box-shadow: 0 8px 24px -6px rgba(212,175,55,0.55); }
+.avatar { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:2px solid #0e0e12; }
+.profile-row .rep-name { font-size:28px; }
+.profile-row .rep-title { font-size:15px; color:var(--gold-light); font-weight:700; margin-top:6px; word-break:keep-all; line-height:1.4; }
+.rep-slogan { font-size:12.5px; color:var(--text-muted); margin-top:6px; word-break:keep-all; }
+@media (max-width: 380px) { .avatar-ring { width:92px; height:92px; } .profile-row { gap:14px; } .profile-row .rep-name { font-size:24px; } }
 
 /* Contact Details Info List */
 .info-list {
@@ -660,10 +672,14 @@ body {
     </div>
 
     <!-- Representative Info -->
-    <div class="profile-block">
-      <div class="rep-label">아로마톡톡 대표 · IAA 국제아로마테라피스트 협회 수석강사</div>
-      <div class="rep-name">허아리 <span>국제아로마테라피스트</span></div>
-      <div class="rep-title">향기로 삶을 돌보는 「아로마톡톡」</div>
+    <div class="profile-row">
+      <div class="avatar-ring"><img class="avatar" src="ari-profile.jpg" alt="허아리 프로필 사진" width="104" height="104"></div>
+      <div class="profile-block">
+        <div class="rep-label">아로마톡톡 대표</div>
+        <div class="rep-name">허아리</div>
+        <div class="rep-title">국제아로마테라피스트 수석강사</div>
+        <div class="rep-slogan">향기로 삶을 돌보는 「아로마톡톡」</div>
+      </div>
     </div>
 
     <div class="chip-row center">
@@ -676,9 +692,9 @@ body {
         <div class="info-icon">📱</div>
         <div class="info-text"><span>휴대폰:</span> <strong>010-6634-1535</strong></div>
       </a>
-      <!--email_off--><a href="mailto:aroma_toktok@naver.com" class="info-item">
+      <!--email_off--><a href="mailto:lovedari78@naver.com" class="info-item">
         <div class="info-icon">✉️</div>
-        <div class="info-text"><span>Email:</span> <strong>aroma_toktok@naver.com</strong></div>
+        <div class="info-text"><span>Email:</span> <strong>lovedari78@naver.com</strong></div>
       </a><!--/email_off-->
       <a href="https://qr.kakao.com/talk/dyHoW3T18NUFJsgLN7fi_GGfadY-" target="_blank" class="info-item" rel="noopener noreferrer">
         <div class="info-icon">💬</div>
@@ -954,9 +970,9 @@ function initPlatform() {
     if (btn) {
       const name = encodeURIComponent("허아리");
       const phone = "01066341535";
-      const email = encodeURIComponent("aroma_toktok@naver.com");
+      const email = encodeURIComponent("lovedari78@naver.com");
       const company = encodeURIComponent("아로마톡톡");
-      const title = encodeURIComponent("ARC 국제아로마테라피스트");
+      const title = encodeURIComponent("국제아로마테라피스트 수석강사");
             const notes = encodeURIComponent("기업·학교·기관 아로마테라피 강연 · 맞춤 오일 블렌딩 · aromatoktok.com");
 
       const intentUrl = `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=${name};S.phone=${phone};S.email=${email};S.company=${company};S.job_title=${title};S.notes=${notes};S.browser_fallback_url=${encodeURIComponent('https://jasonkingdom.com/ari/ari.vcf')};end`;
