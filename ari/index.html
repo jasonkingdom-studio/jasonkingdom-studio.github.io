@@ -199,6 +199,16 @@ body {
   margin-top: 4px;
 }
 
+/* Band QR */
+.band-qr { margin-top:18px; padding:20px 16px; border-radius:16px; text-align:center; background:rgba(229,193,88,0.06); border:1px solid var(--border-gold); }
+.band-qr-title { font-size:14px; font-weight:800; color:var(--gold-light); margin-bottom:12px; }
+.band-qr-img { display:inline-block; background:#fff; padding:10px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.4); }
+.band-qr-img img { display:block; width:180px; height:180px; }
+.band-qr-desc { font-size:12.5px; color:var(--text-muted); margin-top:12px; word-break:keep-all; }
+.band-qr-code { margin-top:8px; font-size:13px; color:#DADADF; display:flex; align-items:center; justify-content:center; gap:8px; }
+.band-qr-code strong { color:var(--gold-light); letter-spacing:0.04em; }
+.band-qr-code button { background:#181820; color:var(--gold-light); border:1px solid var(--border-gold); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+
 /* Profile photo */
 .portrait { margin: -6px -4px 22px; border-radius: 18px; padding: 2px;
   background: linear-gradient(135deg, #FFF1C5 0%, #D4AF37 50%, #9A7B1C 100%);
@@ -802,7 +812,7 @@ body {
         <div class="info-text"><strong>인스타그램 (아로마톡톡)</strong><small>@aromatoktok</small></div>
         <span class="arr">›</span>
       </a>
-      <a href="https://band.us/@aromatoktok" target="_blank" class="info-item" rel="noopener noreferrer">
+      <a href="https://band.us/n/aeabb8p2e9l4V" target="_blank" class="info-item" rel="noopener noreferrer">
         <div class="info-icon">👥</div>
         <div class="info-text"><strong>밴드</strong><small>아로마톡톡-도테라</small></div>
         <span class="arr">›</span>
@@ -812,6 +822,12 @@ body {
         <div class="info-text"><strong>페이스북 (허아리)</strong><small>허아리</small></div>
         <span class="arr">›</span>
       </a>
+    </div>
+    <div class="band-qr">
+      <div class="band-qr-title">아로마톡톡-도테라 밴드 가입 QR</div>
+      <a href="https://band.us/n/aeabb8p2e9l4V" target="_blank" rel="noopener noreferrer" class="band-qr-img"><img src="band-qr.png" alt="아로마톡톡-도테라 밴드 가입 QR코드" width="180" height="180"></a>
+      <div class="band-qr-desc">휴대폰 카메라로 비추거나 QR을 누르면 밴드로 바로 갑니다</div>
+      <div class="band-qr-code">초대 코드 <strong>M3G-MZJ-6T</strong> <button type="button" onclick="copyAny('M3G-MZJ-6T')">복사</button></div>
     </div>
     <div class="notice">에센셜 오일은 의약품이 아니며 사용 느낌은 사람마다 다를 수 있어요.</div>
   </div>
