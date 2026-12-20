@@ -200,6 +200,10 @@ body {
 }
 
 /* Profile photo */
+.portrait { margin: -6px -4px 22px; border-radius: 18px; padding: 2px;
+  background: linear-gradient(135deg, #FFF1C5 0%, #D4AF37 50%, #9A7B1C 100%);
+  box-shadow: 0 14px 36px -10px rgba(212,175,55,0.45); }
+.portrait img { display:block; width:100%; height:auto; border-radius:16px; }
 .profile-row { display:flex; align-items:center; gap:18px; margin-bottom:22px; }
 .profile-row .profile-block { margin-bottom:0; min-width:0; }
 .avatar-ring { flex-shrink:0; width:112px; height:112px; border-radius:50%; padding:3px;
@@ -672,8 +676,8 @@ body {
     </div>
 
     <!-- Representative Info -->
+    <div class="portrait"><img src="ari-full.jpg" alt="허아리 프로필 사진" width="768" height="1024"></div>
     <div class="profile-row">
-      <div class="avatar-ring"><img class="avatar" src="ari-profile.jpg" alt="허아리 프로필 사진" width="104" height="104"></div>
       <div class="profile-block">
         <div class="rep-label">아로마톡톡 대표</div>
         <div class="rep-name">허아리</div>
